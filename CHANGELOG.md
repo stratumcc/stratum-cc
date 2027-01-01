@@ -2,6 +2,15 @@
 
 Release notes of Stratum CC. The full list is at [stratumcc.com/resources](https://stratumcc.com/resources/#releases).
 
+## 1.9.235 (2027-01-01)
+
+The controller keeps its disk tidy: a restart while the DR standby copy runs no longer leaves a full copy of the controller database behind. Every existing feature works as before, and databases keep running during the update.
+
+- Controller copy: the DR standby controller and stratum controller-backup make a working copy of the controller database in a hidden .ctlbackup folder and remove it when the copy is done. When the controller stopped or restarted during a copy, the folder stayed, about the size of the controller database each time. Stratum now removes such folders when it starts and before every new copy, once they are more than an hour old; a copy that is still running is never touched.
+- After the update, left-over folders from earlier versions are removed the first time the controller starts.
+- Documentation: a new Installation overview page (docs.stratumcc.com/installation) leads through requirements, online or offline installation, checking the download and the first login. The developer guides' sample code is linked from the documentation and the website: github.com/stratumcc/developer-guides.
+- Tested on 1 January 2027 on the test controller with 17 clusters: an old left-over folder was removed at start while a fresh one was kept, a full controller backup completed and left no working folder, and every cluster stayed operational.
+
 ## 1.9.234 (2027-01-01)
 
 Node certificates now also name the cluster's HA endpoint, so applications can fully verify the server through the endpoint after any failover, and SQL Server works with ODBC Driver 18. New PostgreSQL clusters on Debian and Ubuntu use UTF-8. Every existing feature works as before, and databases keep running during the update.
@@ -329,14 +338,4 @@ Live migration into Percona XtraDB Cluster and MySQL 8: the switch-over is offer
 - A running migration is not interrupted by the update: replication continues and nothing has to be restarted.
 - When the delay cannot be known, the panel now says why instead of showing "-": the replication applier on the receiving node is stopped without an error, the receiving node is no longer part of the cluster, or the cluster's credentials cannot be read.
 - Before the switch-over, stop the applications' writes on every node of an old Galera cluster: changes written on another node keep arriving through Galera even when the old server itself is read-only, and Stratum refuses the switch-over (replication simply continues) until the old binary log stands still.
-- Unchanged: databases keep running during the update; no settings change.
-
-## 1.9.205 (2026-12-27)
-
-Security update: safer live migration; MariaDB 11.4 backups work again
-
-- Live migration: commands that a hostile old server could hide in the table definitions or data it sends are never run on the cluster's node. PostgreSQL: the copied schema is loaded only when pg_dump protects it (CVE-2025-8714), otherwise nothing is loaded; the check asks to update a cluster whose PostgreSQL is older than 17.6, 16.10, 15.14, 14.19 or 13.22 (the update badge on the Clusters page, seconds per node). MySQL / MariaDB: the copy is loaded in binary mode, so client commands in it are never run.
-- PostgreSQL migration check: the migration login is no longer listed among the roles to create (it is not copied, as before).
-- MariaDB 11.4.14 and later: mariabackup backups (full and incremental) failed after the copy because newer mariabackup names its metadata files differently. Both names are now read; existing backups, Percona XtraDB Cluster and older MariaDB behave as before. Backup folders of either kind are recognised for import and on NAS or S3 storage.
-- Tested in the lab: PostgreSQL 17 and MariaDB 10.11 to 11.4 live migrations with writes during the copy (data identical after the switch-over), backup, verify and restore on both.
 - Unchanged: databases keep running during the update; no settings change.
