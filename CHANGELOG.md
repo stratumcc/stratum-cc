@@ -2,6 +2,18 @@
 
 Release notes of Stratum CC. The full list is at [stratumcc.com/resources](https://stratumcc.com/resources/#releases).
 
+## 1.9.239 (2027-01-01)
+
+A witness in a third site, and the isolated DR drill for every engine. Every existing feature works as before, and databases keep running during the update.
+
+- DR witness: a small service on a server in a third place (the same stratum binary, run as "stratum witness") watches the database port of every server of both sites and holds each DR pair's epoch and lease. When the witness and the controller have both lost the main site for the confirmation time (60 s by default) while the DR site answers, a critical alarm says so and the failover becomes one click, without typing the cluster's name. Nothing fails over by itself.
+- DR witness safety: a failover records the new epoch at the witness before anything is promoted, and only the controller that holds the pair's lease can do that. A controller that sees a newer epoch at the witness than its own raises a critical alarm and refuses switchover and failover for the pair.
+- DR witness set-up: "stratum witness install" makes a hardened systemd service with its own user; "stratum witness code" makes a one-time join code that also pins the witness's key. Joining in the DR tab opens the database port of every server for the witness's address only; Remove closes it again.
+- Isolated DR drill for MongoDB (Percona Server for MongoDB and Community), Redis, Valkey and SQL Server: one DR node is taken out of its site, made writable on its own and checked, then rebuilt from its site. Tested: SQL Server writable after 1 s, Valkey and Redis at once, MongoDB after 18 s; nothing missing.
+- A failover during a Redis or Valkey drill leaves the drill node running and isolated, so the drill's end makes it a replica again without waiting for a Sentinel restart.
+- DR background jobs and failovers of MongoDB, Redis, Valkey and SQL Server pairs leave a node in a drill alone.
+- New guide: the DR Witness Guide (PDF), with the install, the join, what the witness protects against and what it does not, and the test results.
+
 ## 1.9.238 (2027-01-01)
 
 A cleaner DR tab and a better drill report. Every existing feature works as before, and databases keep running during the update.
@@ -334,14 +346,3 @@ Clearer licence panel
 - Over the node limit: the node count is shown in red with how many nodes are over, and the summary gives the numbers ("17 database nodes for a licence of 12") instead of repeating the title.
 - The licensed functions are labelled as such.
 - Unchanged: the licence rules, what is sent and every password and 2FA confirmation; databases keep running during the update; no settings change.
-
-## 1.9.209 (2026-12-27)
-
-Command-line updates always finish
-
-- Fixed: "sudo stratum update" run in the in-app SSH console could leave the controller stopped. Installing stops the controller, which closes the console that runs the command; the closing terminal ended the installer before it started the controller again, so it had to be started by hand.
-- "stratum update" now downloads and verifies the release in the terminal, then installs it as the system service stratum-update-cli. The installation always runs to its end, with the same database copy, health check and automatic rollback; the terminal only shows its progress and the result. Read the log later with: journalctl -u stratum-update-cli
-- A second "stratum update" waits its turn: it refuses while an installation runs.
-- Tested on the lab controller: the SSH session was cut 2 seconds into the installation and the controller still finished the update and came back on the new version.
-- This applies from the next update after 1.9.209. To install 1.9.209 itself, run "sudo stratum update" from a normal SSH session (not the in-app console), or use the update button in Stratum CC.
-- Unchanged: the update button in the web interface (it already installed as a service); databases keep running during the update; no settings change.

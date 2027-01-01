@@ -2,7 +2,7 @@
 
 <h1 align="center">Stratum CC</h1>
 <p align="center"><b>Self-hosted database orchestration for PostgreSQL, MySQL / MariaDB, MongoDB, Redis / Valkey and SQL Server</b></p>
-<p align="center"><a href="https://stratumcc.com/resources/#releases"><img src="https://img.shields.io/badge/release-1.9.238-6d4aff?style=for-the-badge" alt="Latest release"></a> <a href="https://docs.stratumcc.com/"><img src="https://img.shields.io/badge/docs-docs.stratumcc.com-2dd4bf?style=for-the-badge" alt="Documentation"></a> <a href="https://stratumcc.com/"><img src="https://img.shields.io/badge/web-stratumcc.com-1e1b4b?style=for-the-badge" alt="Website"></a></p>
+<p align="center"><a href="https://stratumcc.com/resources/#releases"><img src="https://img.shields.io/badge/release-1.9.239-6d4aff?style=for-the-badge" alt="Latest release"></a> <a href="https://docs.stratumcc.com/"><img src="https://img.shields.io/badge/docs-docs.stratumcc.com-2dd4bf?style=for-the-badge" alt="Documentation"></a> <a href="https://stratumcc.com/"><img src="https://img.shields.io/badge/web-stratumcc.com-1e1b4b?style=for-the-badge" alt="Website"></a></p>
 <p align="center"><a href="https://stratumcc.com/">Website</a> · <a href="https://docs.stratumcc.com/">Documentation</a> · <a href="https://download.stratumcc.com/stratum/">Download</a> · <a href="https://demo.stratumcc.com/">Live demo</a> · <a href="https://stratumcc.com/video-guide/">Video guides</a> · <a href="https://github.com/stratumcc/developer-guides">Developer guides</a></p>
 
 Stratum CC deploys, monitors, backs up, fails over and live-migrates database clusters on servers you own. It is one signed Linux program with a web console. It is agentless: it reaches the database servers over SSH and installs nothing else on them. It installs in about a minute, online or fully offline, and sends no data outside your network.
@@ -86,6 +86,7 @@ Offline installation, signature checks, updates and installer options: [docs/ins
 | [Disaster Recovery Guide](https://stratumcc.com/assets/docs/stratum-cc-dr-guide.pdf) (PDF) | A DR site in a second data centre for every engine, with a standby controller. |
 | [DR Operations Guide](https://stratumcc.com/assets/docs/stratum-cc-dr-operations-guide.pdf) (PDF) | Switchover, failover, detach and set up again, step by step. |
 | [DR Hooks Guide](https://stratumcc.com/assets/docs/stratum-cc-dr-hooks-guide.pdf) (PDF) | After a switchover or failover, a DNS update and a signed webhook point applications to the new site. |
+| [DR Witness Guide](https://stratumcc.com/assets/docs/stratum-cc-dr-witness-guide.pdf) (PDF) | A witness in a third site confirms that the main site is lost, and the failover becomes one click. |
 | [Test Report](https://stratumcc.com/assets/docs/stratum-cc-test-report.pdf) (PDF) | Failover, crash and live migration tests on every engine, with every number. |
 | [Developer guides](https://github.com/stratumcc/developer-guides) | Connect applications in nine languages: verified TLS, the HA endpoint, retries that never write twice |
 
