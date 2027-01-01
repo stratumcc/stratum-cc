@@ -2,6 +2,19 @@
 
 Release notes of Stratum CC. The full list is at [stratumcc.com/resources](https://stratumcc.com/resources/#releases).
 
+## 1.9.237 (2027-01-01)
+
+Prove that a DR site can take over without moving your applications: the new isolated DR drill takes one DR node out, makes it writable on its own behind its own firewall rules, checks it and rebuilds it afterwards. Every existing feature works as before, and databases keep running during the update.
+
+- Isolated DR drill for PostgreSQL, Percona XtraDB Cluster and MariaDB DR pairs, on the DR tab (card "DR drill"). Choose a DR node (never the DR leader), a time limit (10 minutes to 24 hours) and optional test clients. The main site, the DR leader and the replication into the DR site are never touched.
+- PostgreSQL: the replica is promoted on its own timeline and rewound to the DR leader at the end. Percona and MariaDB: the node leaves its Galera cluster cleanly and runs alone; its saved Galera position is moved aside at once, so it can only come back with a full copy and the drill's writes never reach the cluster.
+- Isolation with its own nftables table: the database port (and on Galera the cluster ports) accept only the controller and the listed test clients. Stratum measures how far the node had got and how long the takeover takes, and checks logins, reads and writes (writes only in stratum_drill).
+- A printable drill report in the style of the Stratum CC guides, with your organization name, the result, the measured times, a timeline, the checks and sign-off lines (Print / Save as PDF, A4), and the history of earlier drills.
+- Safety: the node is in maintenance during the drill; switchover, rebuild and detach wait for it; a failover never waits (the drill node is stopped first and rebuilt from the new main site afterwards); a drill ends by itself at its time limit or after a controller restart. Starting a drill needs the DR licence, ending one never does.
+- DR hooks: Test now closes the open hook alarm when every hook works and the name points to the main site. The card "Applications after a switchover" has two equal columns with short values, and a failed DNS update says plainly why (for example "connection refused (is the DNS server running and listening on TCP?)").
+- Fixes: on RPM systems the Galera package version was read with the text "package ... is not installed" in front of it; a cluster settings change with allowed client networks was accepted and did nothing (it now says to use Client networks).
+- Tested on 1 January 2027 on the test servers: PostgreSQL promoted in 0.2 s and rewound in 14 s (47 GB); Percona back with a full copy in 95 s; MariaDB writable alone after 2 s and back in 46 s; nothing missing in any drill; isolation checked from the test client, the DR site and the main site; a controller restart during a drill; a failover during a Percona drill.
+
 ## 1.9.236 (2027-01-01)
 
 After a DR switchover or failover, Stratum can now point applications to the new main site by itself: it moves a DNS name to the new site's address, or calls your own automation with a signed webhook. Every existing feature works as before, and databases keep running during the update.
@@ -330,12 +343,3 @@ Clearer licence page
 - An existing installation's notice is described once: 12 months after the update, with the date in the facts below.
 - Counts read naturally: "365 days left", "1 day left", also in the licence notices at the top of every page.
 - Unchanged: the licence rules, what is sent and every password and 2FA confirmation; databases keep running during the update; no settings change.
-
-## 1.9.207 (2026-12-27)
-
-Valkey nodes show their real version
-
-- Valkey reports a fixed Redis compatibility number (7.2.4) next to its own release, and Stratum showed that number: a Valkey 8 node appeared as "Redis 7.2.4" in the node list, reports and the live migration check. It now shows the real release, for example "Valkey 8.1.1". Redis nodes are shown as before.
-- Live migration between two Valkey servers compares their real releases, so an old server newer than the cluster is refused at the check instead of failing later. Between Redis and Valkey nothing changes.
-- The node upgrade's warning about nodes on different versions now tells Valkey releases apart.
-- Unchanged: databases keep running during the update; no settings change.
