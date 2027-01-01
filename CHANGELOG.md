@@ -2,6 +2,17 @@
 
 Release notes of Stratum CC. The full list is at [stratumcc.com/resources](https://stratumcc.com/resources/#releases).
 
+## 1.9.238 (2027-01-01)
+
+A cleaner DR tab and a better drill report. Every existing feature works as before, and databases keep running during the update.
+
+- DR drill report: the layout of the Stratum CC guides, with your organization name (from Settings) in the header, smaller body text and the brand curves on every printed page.
+- DR tab: the DR pair tables line up, the replication age reads in hours and minutes, and empty cards take one line instead of a large picture.
+- Applications after a switchover: the DNS update, webhook, both site addresses and the last run are shown as panels across the full width, with the reason of a failure on one line.
+- The hooks set-up dialog fits on one screen: four columns, the private CA certificate folded away until needed, shorter hints.
+- Licence page: the DR function is named "Multi-cluster DR, standby controller, DR hooks and drills", as all four need it.
+- Fixes: the Detach text of a PostgreSQL pair no longer mentions GTIDs; a drill's read check says "1 table" instead of "1 tables".
+
 ## 1.9.237 (2027-01-01)
 
 Prove that a DR site can take over without moving your applications: the new isolated DR drill takes one DR node out, makes it writable on its own behind its own firewall rules, checks it and rebuilds it afterwards. Every existing feature works as before, and databases keep running during the update.
@@ -334,12 +345,3 @@ Command-line updates always finish
 - Tested on the lab controller: the SSH session was cut 2 seconds into the installation and the controller still finished the update and came back on the new version.
 - This applies from the next update after 1.9.209. To install 1.9.209 itself, run "sudo stratum update" from a normal SSH session (not the in-app console), or use the update button in Stratum CC.
 - Unchanged: the update button in the web interface (it already installed as a service); databases keep running during the update; no settings change.
-
-## 1.9.208 (2026-12-27)
-
-Clearer licence page
-
-- Settings > Licence: dates are shown on one line with their time zone ("27 December 2027 at 03:02 (Europe/Berlin)") instead of breaking before the zone. Time zones are shown in their current spelling (for example Asia/Tokyo, Asia/Kolkata, Europe/Kyiv) even when the browser reports an older name.
-- An existing installation's notice is described once: 12 months after the update, with the date in the facts below.
-- Counts read naturally: "365 days left", "1 day left", also in the licence notices at the top of every page.
-- Unchanged: the licence rules, what is sent and every password and 2FA confirmation; databases keep running during the update; no settings change.

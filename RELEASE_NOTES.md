@@ -1,12 +1,10 @@
-Prove that a DR site can take over without moving your applications: the new isolated DR drill takes one DR node out, makes it writable on its own behind its own firewall rules, checks it and rebuilds it afterwards. Every existing feature works as before, and databases keep running during the update.
+A cleaner DR tab and a better drill report. Every existing feature works as before, and databases keep running during the update.
 
-- Isolated DR drill for PostgreSQL, Percona XtraDB Cluster and MariaDB DR pairs, on the DR tab (card "DR drill"). Choose a DR node (never the DR leader), a time limit (10 minutes to 24 hours) and optional test clients. The main site, the DR leader and the replication into the DR site are never touched.
-- PostgreSQL: the replica is promoted on its own timeline and rewound to the DR leader at the end. Percona and MariaDB: the node leaves its Galera cluster cleanly and runs alone; its saved Galera position is moved aside at once, so it can only come back with a full copy and the drill's writes never reach the cluster.
-- Isolation with its own nftables table: the database port (and on Galera the cluster ports) accept only the controller and the listed test clients. Stratum measures how far the node had got and how long the takeover takes, and checks logins, reads and writes (writes only in stratum_drill).
-- A printable drill report in the style of the Stratum CC guides, with your organization name, the result, the measured times, a timeline, the checks and sign-off lines (Print / Save as PDF, A4), and the history of earlier drills.
-- Safety: the node is in maintenance during the drill; switchover, rebuild and detach wait for it; a failover never waits (the drill node is stopped first and rebuilt from the new main site afterwards); a drill ends by itself at its time limit or after a controller restart. Starting a drill needs the DR licence, ending one never does.
-- DR hooks: Test now closes the open hook alarm when every hook works and the name points to the main site. The card "Applications after a switchover" has two equal columns with short values, and a failed DNS update says plainly why (for example "connection refused (is the DNS server running and listening on TCP?)").
-- Fixes: on RPM systems the Galera package version was read with the text "package ... is not installed" in front of it; a cluster settings change with allowed client networks was accepted and did nothing (it now says to use Client networks).
-- Tested on 1 January 2027 on the test servers: PostgreSQL promoted in 0.2 s and rewound in 14 s (47 GB); Percona back with a full copy in 95 s; MariaDB writable alone after 2 s and back in 46 s; nothing missing in any drill; isolation checked from the test client, the DR site and the main site; a controller restart during a drill; a failover during a Percona drill.
+- DR drill report: the layout of the Stratum CC guides, with your organization name (from Settings) in the header, smaller body text and the brand curves on every printed page.
+- DR tab: the DR pair tables line up, the replication age reads in hours and minutes, and empty cards take one line instead of a large picture.
+- Applications after a switchover: the DNS update, webhook, both site addresses and the last run are shown as panels across the full width, with the reason of a failure on one line.
+- The hooks set-up dialog fits on one screen: four columns, the private CA certificate folded away until needed, shorter hints.
+- Licence page: the DR function is named "Multi-cluster DR, standby controller, DR hooks and drills", as all four need it.
+- Fixes: the Detach text of a PostgreSQL pair no longer mentions GTIDs; a drill's read check says "1 table" instead of "1 tables".
 
 **Download:** [download.stratumcc.com/stratum](https://download.stratumcc.com/stratum/) (the only official source of Stratum CC packages, all signed). The PDF guides of this release are attached below.
