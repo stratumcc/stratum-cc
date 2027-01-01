@@ -1,6 +1,6 @@
 # Install Stratum CC
 
-Full guide with copy buttons: [docs.stratumcc.com/installation](https://docs.stratumcc.com/installation)
+Full guide with copy buttons: [online installation](https://docs.stratumcc.com/online-installation) · [offline installation](https://docs.stratumcc.com/offline-installation) · [installer options](https://docs.stratumcc.com/installer-options)
 
 ## Requirements
 
