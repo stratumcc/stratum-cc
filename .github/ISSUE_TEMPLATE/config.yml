@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support
+    url: https://stratumcc.com/support/
+    about: Questions about installing or using Stratum CC.
+  - name: Security issue
+    url: https://github.com/stratumcc/stratum-cc/blob/main/SECURITY.md
+    about: Report security issues privately by e-mail, never in a public issue.
+  - name: Documentation
+    url: https://docs.stratumcc.com/
+    about: The full Stratum CC documentation.

@@ -1,0 +1,20 @@
+name: Documentation problem
+description: A mistake or a missing step in the documentation or a guide
+labels: [documentation]
+body:
+  - type: markdown
+    attributes:
+      value: "Never post passwords, keys, licence keys, host names or addresses of your own systems."
+  - type: input
+    id: where
+    attributes:
+      label: Page or guide
+      description: The link or the guide name and page number.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong or missing
+    validations:
+      required: true
