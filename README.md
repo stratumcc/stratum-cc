@@ -85,6 +85,7 @@ Offline installation, signature checks, updates and installer options: [docs/ins
 | [Multi-Writer Guide](https://stratumcc.com/assets/docs/stratum-cc-multi-writer-guide.pdf) (PDF) | When writing to every Galera node is safe, and how the HA endpoint routes writes. |
 | [Disaster Recovery Guide](https://stratumcc.com/assets/docs/stratum-cc-dr-guide.pdf) (PDF) | A DR site in a second data centre for every engine, with a standby controller. |
 | [DR Operations Guide](https://stratumcc.com/assets/docs/stratum-cc-dr-operations-guide.pdf) (PDF) | Switchover, failover, detach and set up again, step by step. |
+| [DR Hooks Guide](https://stratumcc.com/assets/docs/stratum-cc-dr-hooks-guide.pdf) (PDF) | After a switchover or failover, a DNS update and a signed webhook point applications to the new site. |
 | [Test Report](https://stratumcc.com/assets/docs/stratum-cc-test-report.pdf) (PDF) | Failover, crash and live migration tests on every engine, with every number. |
 | [Developer guides](https://github.com/stratumcc/developer-guides) | Connect applications in nine languages: verified TLS, the HA endpoint, retries that never write twice |
 

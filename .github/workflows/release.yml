@@ -14,7 +14,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p assets && cd assets
-          for u in https://stratumcc.com/assets/docs/stratum-cc-user-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-self-hosted-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-self-hosted-ha-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-aws-vpc-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-aws-ec2-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-failover-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-multi-writer-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-dr-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-dr-operations-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-test-report.pdf; do
+          for u in https://stratumcc.com/assets/docs/stratum-cc-user-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-self-hosted-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-self-hosted-ha-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-aws-vpc-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-aws-ec2-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-failover-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-multi-writer-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-dr-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-dr-operations-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-dr-hooks-guide.pdf https://stratumcc.com/assets/docs/stratum-cc-test-report.pdf; do
             curl -fsSLO "$u"
             head -c 5 "$(basename "$u")" | grep -q '%PDF-' || { echo "not a PDF: $u"; exit 1; }
           done
