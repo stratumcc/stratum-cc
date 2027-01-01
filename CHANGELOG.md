@@ -2,6 +2,16 @@
 
 Release notes of Stratum CC. The full list is at [stratumcc.com/resources](https://stratumcc.com/resources/#releases).
 
+## 1.9.236 (2027-01-01)
+
+After a DR switchover or failover, Stratum can now point applications to the new main site by itself: it moves a DNS name to the new site's address, or calls your own automation with a signed webhook. Every existing feature works as before, and databases keep running during the update.
+
+- DNS update: at the end of every switchover and failover that moves the main site, one name (for example db.example.com) is changed to the new main site's address with a standard dynamic update (RFC 2136) signed with a TSIG key, then read back from the server to check it. Works with BIND, PowerDNS, Knot and Windows DNS with a TSIG-capable setup.
+- Webhook: a JSON message signed with HMAC-SHA256 tells your load balancer, scripts or chat which site is now the main site and at what address. Redirects are never followed; a private CA can be added.
+- A hook never stops or undoes a switchover or failover: the database is already safe at the new site. Each hook is tried 4 times over about a minute, both at the same time; if one still fails, a critical alarm says exactly what to change by hand.
+- DR tab: a new card "Applications after a switchover" to set up, change, test and remove the hooks, with your password. Test changes nothing. Secrets are stored encrypted and never shown again. Setting up hooks for the first time needs the DR licence; existing hooks always run.
+- Tested on 1 January 2027 on the test servers with a PostgreSQL DR pair and a real DNS server: in four switchovers the name moved within seconds and every webhook arrived with a valid signature; with the DNS server and the receiver stopped, the switchover still finished, the alarm opened, and it closed at the next successful switchover.
+
 ## 1.9.235 (2027-01-01)
 
 The controller keeps its disk tidy: a restart while the DR standby copy runs no longer leaves a full copy of the controller database behind. Every existing feature works as before, and databases keep running during the update.
@@ -328,14 +338,4 @@ Valkey nodes show their real version
 - Valkey reports a fixed Redis compatibility number (7.2.4) next to its own release, and Stratum showed that number: a Valkey 8 node appeared as "Redis 7.2.4" in the node list, reports and the live migration check. It now shows the real release, for example "Valkey 8.1.1". Redis nodes are shown as before.
 - Live migration between two Valkey servers compares their real releases, so an old server newer than the cluster is refused at the check instead of failing later. Between Redis and Valkey nothing changes.
 - The node upgrade's warning about nodes on different versions now tells Valkey releases apart.
-- Unchanged: databases keep running during the update; no settings change.
-
-## 1.9.206 (2026-12-27)
-
-Live migration into Percona XtraDB Cluster and MySQL 8: the switch-over is offered again
-
-- Live migration into a Percona XtraDB Cluster or MySQL 8 cluster: the panel showed "Caught up -" and the Switch over button stayed unavailable although replication was caught up. MySQL 8 calls the delay Seconds_Behind_Source, and Stratum did not read that name. It does now: after the update the panel shows the real delay within seconds and the switch-over becomes available when the cluster is caught up. MariaDB Galera targets were not affected.
-- A running migration is not interrupted by the update: replication continues and nothing has to be restarted.
-- When the delay cannot be known, the panel now says why instead of showing "-": the replication applier on the receiving node is stopped without an error, the receiving node is no longer part of the cluster, or the cluster's credentials cannot be read.
-- Before the switch-over, stop the applications' writes on every node of an old Galera cluster: changes written on another node keep arriving through Galera even when the old server itself is read-only, and Stratum refuses the switch-over (replication simply continues) until the old binary log stands still.
 - Unchanged: databases keep running during the update; no settings change.
