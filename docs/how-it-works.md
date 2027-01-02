@@ -50,6 +50,8 @@ A read-only **DR site** in a second data centre follows the main cluster over TL
 
 <p align="center"><img src="images/dr-witness.svg" alt="Animation: a witness in a third site confirms that the main data centre is lost; a person clicks one button and the DR site takes over" width="100%"></p>
 
+**Two data centres provide redundancy. A third witness provides independent confirmation. Together, they add another layer of confidence to disaster recovery failover.**
+
 A small **witness** on a server in a third place (the same signed program, run as `stratum witness`) opens a connection to the database port of every server of both sites every 5 seconds and holds each DR pair's epoch and lease. When the witness and the controller have both lost the main site for the confirmation time (60 seconds by default) while the DR site answers, a critical alarm says so and the failover becomes one click, with no name to type. The epoch goes up at the witness before anything is promoted, so only one controller can ever fail a pair over. Nothing fails over by itself. [DR Witness Guide (PDF)](https://stratumcc.com/assets/docs/stratum-cc-dr-witness-guide.pdf)
 
 ## Audit
