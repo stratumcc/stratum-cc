@@ -8,6 +8,6 @@ f0f7222a84268c5e8368bc4a43ce797a9dd55a74b524ad938f3a78fb7f6529d5  stratum-cc-fai
 5d3a1ea196edab63daadde70980d13906ade0ca3ad4258d0e3829f5722b9a2a5  stratum-cc-multi-writer-guide.pdf
 b6fbe02f4f11b23df0ef98299439a39726c99a380f93cc48a097ddc1977ada4a  stratum-cc-dr-guide.pdf
 d0ecc21585501b3fa2cd6c04204e1bcff9eeb49a58af8650dc7b84ff7a2075ac  stratum-cc-dr-operations-guide.pdf
-4a9d617135454760d43fc13730206409a586fcfd94d2906a6fae74ec954d534f  stratum-cc-dr-hooks-guide.pdf
+f0316f54ed883c01df53f5aa07a2de160181b0732a5b98795d0157f9bf6ee019  stratum-cc-dr-hooks-guide.pdf
 abff6cc1376c1710ea7d0ada70baaeee7fa898244cb80d7fe780e9dd479fb370  stratum-cc-dr-witness-guide.pdf
 67793fd4d141ba204b69216c2823725faf8f6d8eb13708acbf2c9ebfb81e345f  stratum-cc-test-report.pdf
