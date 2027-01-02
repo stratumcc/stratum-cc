@@ -46,6 +46,12 @@ An existing database (a single server or another cluster) is copied into a new h
 
 A read-only **DR site** in a second data centre follows the main cluster over TLS with the engine's own replication. A planned switchover moves the main role without losing data; a failover promotes the DR site when the main data centre is lost. A standby controller keeps the configuration and the licence safe.
 
+### Witness in a third site
+
+<p align="center"><img src="images/dr-witness.svg" alt="Animation: a witness in a third site confirms that the main data centre is lost; a person clicks one button and the DR site takes over" width="100%"></p>
+
+A small **witness** on a server in a third place (the same signed program, run as `stratum witness`) opens a connection to the database port of every server of both sites every 5 seconds and holds each DR pair's epoch and lease. When the witness and the controller have both lost the main site for the confirmation time (60 seconds by default) while the DR site answers, a critical alarm says so and the failover becomes one click, with no name to type. The epoch goes up at the witness before anything is promoted, so only one controller can ever fail a pair over. Nothing fails over by itself. [DR Witness Guide (PDF)](https://stratumcc.com/assets/docs/stratum-cc-dr-witness-guide.pdf)
+
 ## Audit
 
 - **Activity log:** every sign-in and change in Stratum CC, with the old and new value, signed with HMAC-SHA256 and chained.

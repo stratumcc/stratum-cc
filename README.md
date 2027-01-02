@@ -26,6 +26,8 @@ Every engine gets deployment or import, monitoring and alarms, automatic failove
 
 <p align="center"><img src="docs/images/dr-failover.svg" alt="Animation: disaster recovery between a main and a DR data centre; the main site is lost and the DR site is promoted" width="100%"></p>
 
+<p align="center"><img src="docs/images/dr-witness.svg" alt="Animation: a witness in a third site confirms that the main data centre is lost; a person clicks one button, the epoch goes up at the witness first and the DR site takes over" width="100%"></p>
+
 <p align="center"><img src="docs/images/dashboard.webp" alt="The Stratum CC dashboard with every cluster, its nodes and open alarms" width="90%"></p>
 
 ## Screenshots
