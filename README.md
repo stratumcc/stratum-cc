@@ -2,7 +2,7 @@
 
 <h1 align="center">Stratum CC</h1>
 <p align="center"><b>Self-hosted database orchestration for PostgreSQL, MySQL / MariaDB, MongoDB, Redis / Valkey and SQL Server</b></p>
-<p align="center"><a href="https://stratumcc.com/resources/#releases"><img src="https://img.shields.io/badge/release-1.9.240-6d4aff?style=for-the-badge" alt="Latest release"></a> <a href="https://docs.stratumcc.com/"><img src="https://img.shields.io/badge/docs-docs.stratumcc.com-2dd4bf?style=for-the-badge" alt="Documentation"></a> <a href="https://stratumcc.com/"><img src="https://img.shields.io/badge/web-stratumcc.com-1e1b4b?style=for-the-badge" alt="Website"></a></p>
+<p align="center"><a href="https://stratumcc.com/resources/#releases"><img src="https://img.shields.io/badge/release-1.9.241-6d4aff?style=for-the-badge" alt="Latest release"></a> <a href="https://docs.stratumcc.com/"><img src="https://img.shields.io/badge/docs-docs.stratumcc.com-2dd4bf?style=for-the-badge" alt="Documentation"></a> <a href="https://stratumcc.com/"><img src="https://img.shields.io/badge/web-stratumcc.com-1e1b4b?style=for-the-badge" alt="Website"></a></p>
 <p align="center"><a href="https://stratumcc.com/">Website</a> · <a href="https://docs.stratumcc.com/">Documentation</a> · <a href="https://download.stratumcc.com/stratum/">Download</a> · <a href="https://demo.stratumcc.com/">Live demo</a> · <a href="https://stratumcc.com/video-guide/">Video guides</a> · <a href="https://github.com/stratumcc/developer-guides">Developer guides</a></p>
 
 Stratum CC deploys, monitors, backs up, fails over and live-migrates database clusters on servers you own. It is one signed Linux program with a web console. It is agentless: it reaches the database servers over SSH and installs nothing else on them. It installs in about a minute, online or fully offline, and sends no data outside your network.
@@ -20,7 +20,7 @@ Stratum CC deploys, monitors, backs up, fails over and live-migrates database cl
 | <img src="docs/images/db-redis.svg" width="28" alt=""> | **Redis** 8 and **Valkey** 8 | Primary and replicas with Sentinel |
 | <img src="docs/images/db-mssql.svg" width="28" alt=""> | **Microsoft SQL Server** 2019, 2022 and 2025 on Linux | Always On availability groups |
 
-Every engine gets deployment or import, monitoring and alarms, automatic failover, verified backups, one HA endpoint (a virtual IP in front of the cluster), live migration and disaster recovery to a second data centre. See [how it works](docs/how-it-works.md).
+Every engine gets deployment or import, monitoring and alarms, automatic failover, verified backups, one Stratum HA (a virtual IP in front of the cluster), live migration and disaster recovery to a second data centre. See [how it works](docs/how-it-works.md).
 
 <p align="center"><img src="docs/images/cluster-failover.svg" alt="Animation: a failover behind one virtual IP; node 1 goes offline, Stratum CC fences it and promotes node 2, traffic follows and node 1 rejoins; 0 confirmed writes lost" width="100%"></p>
 
@@ -38,7 +38,7 @@ Every engine gets deployment or import, monitoring and alarms, automatic failove
 <td width="50%"><img src="docs/images/backups.webp" alt="Backups of a cluster with schedules and verification"><br><sub><b>Backups</b>: encrypted, verified after they are written, with schedules and restore.</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/ha-endpoint-dialog.webp" alt="Setting up the HA endpoint with two proxies and one virtual IP"><br><sub><b>HA endpoint</b>: two proxies and one virtual IP, installed and watched by Stratum CC.</sub></td>
+<td width="50%"><img src="docs/images/ha-endpoint-dialog.webp" alt="Setting up Stratum HA with two proxies and one virtual IP"><br><sub><b>Stratum HA</b>: two proxies and one virtual IP, installed and watched by Stratum CC.</sub></td>
 <td width="50%"><img src="docs/images/live-migration.webp" alt="Live migration with copy progress and lag"><br><sub><b>Live migration</b>: copy progress and lag while applications keep writing.</sub></td>
 </tr>
 <tr>
@@ -84,13 +84,13 @@ Offline installation, signature checks, updates and installer options: [docs/ins
 | [AWS VPC Deployment Guide](https://stratumcc.com/assets/docs/stratum-cc-aws-vpc-guide.pdf) (PDF) | A private VPC in three Availability Zones with an HA virtual IP for applications. |
 | [AWS EC2 Guide](https://stratumcc.com/assets/docs/stratum-cc-aws-ec2-guide.pdf) (PDF) | The quickest start on AWS: a controller and three PostgreSQL nodes on plain EC2 instances. |
 | [Failover Guide](https://stratumcc.com/assets/docs/stratum-cc-failover-guide.pdf) (PDF) | How Stratum CC chooses the safest member and what applications see during a failover. |
-| [Multi-Writer Guide](https://stratumcc.com/assets/docs/stratum-cc-multi-writer-guide.pdf) (PDF) | When writing to every Galera node is safe, and how the HA endpoint routes writes. |
+| [Multi-Writer Guide](https://stratumcc.com/assets/docs/stratum-cc-multi-writer-guide.pdf) (PDF) | When writing to every Galera node is safe, and how Stratum HA routes writes. |
 | [Disaster Recovery Guide](https://stratumcc.com/assets/docs/stratum-cc-dr-guide.pdf) (PDF) | A DR site in a second data centre for every engine, with a standby controller. |
 | [DR Operations Guide](https://stratumcc.com/assets/docs/stratum-cc-dr-operations-guide.pdf) (PDF) | Switchover, failover, detach and set up again, step by step. |
 | [DR Hooks Guide](https://stratumcc.com/assets/docs/stratum-cc-dr-hooks-guide.pdf) (PDF) | After a switchover or failover, a DNS update and a signed webhook point applications to the new site. |
 | [DR Witness Guide](https://stratumcc.com/assets/docs/stratum-cc-dr-witness-guide.pdf) (PDF) | A witness in a third site confirms that the main site is lost, and the failover becomes one click. |
 | [Test Report](https://stratumcc.com/assets/docs/stratum-cc-test-report.pdf) (PDF) | Failover, crash and live migration tests on every engine, with every number. |
-| [Developer guides](https://github.com/stratumcc/developer-guides) | Connect applications in nine languages: verified TLS, the HA endpoint, retries that never write twice |
+| [Developer guides](https://github.com/stratumcc/developer-guides) | Connect applications in nine languages: verified TLS, Stratum HA, retries that never write twice |
 
 The PDFs are also attached to each [release](https://github.com/stratumcc/stratum-cc/releases) of this repository. Every guide, documentation page and release note is searchable at [stratumcc.com/resources](https://stratumcc.com/resources/).
 

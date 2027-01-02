@@ -8,7 +8,7 @@ Stratum CC is one signed program on one Linux server, the **controller**. It ser
 
 The controller is **agentless**. It reaches every database server over SSH with a key you give it, runs each step there, and checks the result before it goes on. Nothing is left running on the database servers except the database itself and its standard tools.
 
-If the controller stops, **the databases keep working**: replication, the HA endpoint and the applications do not depend on it. When it comes back it picks up where it was. A standby controller in a second data centre can take over its role.
+If the controller stops, **the databases keep working**: replication, Stratum HA and the applications do not depend on it. When it comes back it picks up where it was. A standby controller in a second data centre can take over its role.
 
 ## A cluster
 
@@ -28,7 +28,7 @@ Existing clusters can be **imported** instead of deployed.
 
 When the writable node fails, Stratum CC does not simply take the next node. It compares how far each member got, **fences** the old writer so it cannot accept writes again, and promotes the member that holds every confirmed write. If no member can be proven safe, it waits and tells you why instead of guessing. The [Failover Guide](https://stratumcc.com/assets/docs/stratum-cc-failover-guide.pdf) explains every rule.
 
-## One address for applications: the HA endpoint
+## One address for applications: Stratum HA
 
 Two small proxy servers run HAProxy and Keepalived and share one **virtual IP**. A checker on each proxy asks every database node once a second which one takes writes, and HAProxy sends each connection there. After a failover the same address leads to the new writer within seconds. Applications keep one connection string that never changes. Node certificates also name this address, so clients can check the full certificate through it.
 

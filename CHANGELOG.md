@@ -2,6 +2,20 @@
 
 Release notes of Stratum CC. The full list is at [stratumcc.com/resources](https://stratumcc.com/resources/#releases).
 
+## 1.9.241 (2027-01-02)
+
+Stratum HA is the new name of the HA endpoint, plus fixes for Percona DR sites, Redis DR rebuilds and the witness. Every existing feature works as before, and databases keep running during the update.
+
+- Stratum HA: the HA endpoint (one virtual IP on two proxies, with routing that follows the writer) is now called Stratum HA in the console, the docs and the guides. Each proxy card shows what its parts do: Health check, Routing (HAProxy) and Address (Keepalived). Only the name changes: running proxies, their services and files are not touched.
+- Percona XtraDB Cluster DR: the DR channel now applies with one thread. With several applier threads (the MySQL 8.4 default is 4), a FLUSH PRIVILEGES from the main site never finishes on a Galera node, and everything after it waits while the channel still reports itself running. One thread applies it normally. The controller sets this before every start of the channel, so existing DR sites are covered at once, and their read-only settings file gets it at the next switchover or failover.
+- Galera DR rebuild (Percona and MariaDB): a rebuild now makes the site read-only on every node first, before it checks what that site holds. Before, a rebuild that ran before the automatic fence could leave the rebuilt site open for writes. The safety check of the next switchover refused to go on, so nothing was lost, but writes made there existed on that site only. The controller now also closes any node of a DR site that it finds open for writes, instead of only raising the alarm.
+- DR alarms (Percona and MariaDB): "Replication lag" warns when the DR site is more than 60 seconds behind, and "DR site stopped applying" (critical) fires when the channel node has applied nothing for 5 minutes while it falls behind. The DR site then shows as degraded. Nothing is lost in that state: what the DR site received stays in its relay log, and the main site keeps it too.
+- DR failover: while a failover waits for the DR site to apply what it received, the job now shows what the applier is doing, and points to Troubleshooting when it stays on one statement.
+- DR witness: the controller keeps its claim of a new epoch across a restart. Before, a failover that was cancelled, followed by a controller restart, could raise a false "changed by another controller" alarm and lock the pair until the witness was joined again.
+- Redis and Valkey: a rebuild no longer stops when a node that was just restarted is still loading its data; it waits and checks again.
+- Tested on our test servers: witness failover under confirmed writes with the main site cut off, then rebuild and switchback, on Percona XtraDB Cluster, MongoDB and Redis. Every confirmed write is present on every server afterwards.
+- Documentation: "DR site stopped applying" in Troubleshooting.
+
 ## 1.9.240 (2027-01-02)
 
 A fix for MariaDB DR sites and a stronger Galera stall check. Every existing feature works as before, and databases keep running during the update.
@@ -334,14 +348,3 @@ Security: fixes from a full security review of the controller, installer and con
 - Reports: operators can e-mail reports to console users and to the e-mail alert recipients set in Settings. Sending a report or a report schedule to any other address needs an administrator. Existing schedules keep their recipients.
 - Console: password fields tell the browser what they are, so a saved sign-in password is no longer filled into the sudo password field.
 - Unchanged: databases keep running during the update, no settings change, and every existing feature works as before.
-
-## 1.9.211 (2026-12-27)
-
-Backup and remote storage need a licence
-
-- Backup and remote storage is now a licensed function, like live migration, the query log and HA endpoints. The 30-day test and every licence include it; controllers installed before licences keep it during their 12-month notice.
-- Without a licence (basic mode, or after a test or licence has ended): new backups, new schedules, importing a backup and adding a remote storage need a licence. Existing backups are never touched: they can always be restored, verified, downloaded and deleted by hand. An existing remote storage can still be tested, changed and removed.
-- Scheduled backups pause instead of failing, and retention ("Keep for (days)") pauses too: no backup is deleted while the licence is missing. One alarm shows the pause when a schedule is paused, and the Backups page explains it.
-- When a licence is entered again, each paused schedule takes a backup at once and then runs on its normal times. Retention waits 24 hours more, so new backups exist before an old backup whose days passed during the pause is deleted.
-- A licence above its node limit keeps backups working; only adding nodes is refused there.
-- Unchanged: restore in every state, databases keep running during the update, no settings change. See "Backups without a licence" in the guide.
