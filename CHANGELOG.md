@@ -2,6 +2,7 @@
 
 One line per release. The full release notes are at [stratumcc.com/resources](https://stratumcc.com/resources/#releases).
 
+- **1.9.244** (2027-01-02): Stronger protection for backups and risky actions.
 - **1.9.243** (2027-01-02): A fix for the DR lag of SQL Server pairs.
 - **1.9.242** (2027-01-02): Windows DNS Server for DR hooks, through a small signed receiver.
 - **1.9.241** (2027-01-02): Stratum HA is the new name of the HA endpoint, plus fixes for Percona DR sites, Redis DR rebuilds and the witness.
@@ -31,4 +32,3 @@ One line per release. The full release notes are at [stratumcc.com/resources](ht
 - **1.9.217** (2026-12-28): A small clarity fix in the HA endpoint dialog, released together with the new free self-hosted deployment guides.
 - **1.9.216** (2026-12-28): HA endpoint and time settings fixes found while testing a self-hosted PostgreSQL deployment end to end.
 - **1.9.215** (2026-12-28): Recovery fixes found in failover testing on the test servers.
-- **1.9.214** (2026-12-28): Amazon Web Services: a virtual IP inside an Amazon VPC, and recovery fixes found in AWS testing.
