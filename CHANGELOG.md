@@ -2,6 +2,7 @@
 
 One line per release. The full release notes are at [stratumcc.com/resources](https://stratumcc.com/resources/#releases).
 
+- **1.9.248** (2027-01-02): A fix for changing the IP address of a running controller, and clearer User management and Time zone pages.
 - **1.9.247** (2027-01-02): The controller comes back on a new server with the same IP address or a new one, and a safe command changes the address of a running controller.
 - **1.9.246** (2027-01-02): Clearer checks before a deployment and a tidier Settings page.
 - **1.9.245** (2027-01-02): A copy of the controller kept elsewhere, and safer package sources.
@@ -31,4 +32,3 @@ One line per release. The full release notes are at [stratumcc.com/resources](ht
 - **1.9.221** (2026-12-29): Safer failover, self-healing replicas and safer live migration, from a full test round with a 45 GB database.
 - **1.9.220** (2026-12-28): Safer storage changes for backups and the query log.
 - **1.9.219** (2026-12-28): Security release: stronger checks on database connections, backups and sensitive settings.
-- **1.9.218** (2026-12-28): Licensing hardening and clearer licence rules.
