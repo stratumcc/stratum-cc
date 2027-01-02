@@ -2,6 +2,15 @@
 
 Release notes of Stratum CC. The full list is at [stratumcc.com/resources](https://stratumcc.com/resources/#releases).
 
+## 1.9.240 (2027-01-02)
+
+A fix for MariaDB DR sites and a stronger Galera stall check. Every existing feature works as before, and databases keep running during the update.
+
+- MariaDB DR: the DR channel no longer carries sequences. A MariaDB defect stops a Galera DR site from applying when a sequence change arrives through asynchronous replication (an application's NEXTVAL was enough). Stratum now keeps every sequence of the main site off the channel and copies each sequence's value to every DR node itself, every 20 seconds and once more in a switchover after the main site is frozen. The copy adds no transaction to the DR site.
+- MariaDB DR: tested on our test servers with sequences in use on the main site, a witness failover (3 sequences moved forward by 1,000,000), a rebuild in 20 s and a switchback in 15 s at the first attempt.
+- Galera (Percona XtraDB Cluster and MariaDB): a Synced node that stays behind the other nodes for 5 minutes, even with an empty receive queue, is now shown as "replication stalled" with a critical alarm. Before, only a node whose queue grew was caught.
+- Documentation: "Counters and sequences" for every DR engine (docs, DR Guide chapter 11, User Guide 13.5), and the MariaDB "Waiting for certification" case in Troubleshooting.
+
 ## 1.9.239 (2027-01-01)
 
 A witness in a third site, and the isolated DR drill for every engine. Every existing feature works as before, and databases keep running during the update.
@@ -336,13 +345,3 @@ Backup and remote storage need a licence
 - When a licence is entered again, each paused schedule takes a backup at once and then runs on its normal times. Retention waits 24 hours more, so new backups exist before an old backup whose days passed during the pause is deleted.
 - A licence above its node limit keeps backups working; only adding nodes is refused there.
 - Unchanged: restore in every state, databases keep running during the update, no settings change. See "Backups without a licence" in the guide.
-
-## 1.9.210 (2026-12-27)
-
-Clearer licence panel
-
-- Settings > Licence: the facts are grouped in three panels, Licence (key, organisation, updates, support), Dates (first activation, end, confirmation) and Usage (database nodes, clusters). On wide screens they sit side by side and fill the width, with no blank space on the right; on medium screens the dates come first over the full width; on phones they are stacked.
-- A date and its time zone stay on one line except on phone-sized screens.
-- Over the node limit: the node count is shown in red with how many nodes are over, and the summary gives the numbers ("17 database nodes for a licence of 12") instead of repeating the title.
-- The licensed functions are labelled as such.
-- Unchanged: the licence rules, what is sent and every password and 2FA confirmation; databases keep running during the update; no settings change.

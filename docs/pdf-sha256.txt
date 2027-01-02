@@ -1,12 +1,12 @@
 # SHA-256 of the PDF guides attached to the release
-bc6616afa4edb534ea5fc12c93595c5316c521974c403d58624b45a11b39b21d  stratum-cc-user-guide.pdf
+70a6fa411cec79411099ac55f24d6e59215690d5f59975265e8da77a7bc7f68d  stratum-cc-user-guide.pdf
 efefdaf5d78e3f9c2c58ed601dfd8ff438f62d7837a1e32966ea5e794659f918  stratum-cc-self-hosted-guide.pdf
 7e03829ac46eee823676d71f64d22c40243d5ccb64f123f4feeec09f89adcdfc  stratum-cc-self-hosted-ha-guide.pdf
 e1ed76fb143e7970f81c384bda65bb4cb78e1be9b0629cbe674e1ee879e726d3  stratum-cc-aws-vpc-guide.pdf
 58b928138eaa3ac1a290865e5fff5d908b5e64560528545c14670e56b4c29e5a  stratum-cc-aws-ec2-guide.pdf
 9ddafc657a4aa33dd9c4e3885e065760964cc02c6f0bfa47ea2d55cb4f0b292b  stratum-cc-failover-guide.pdf
 9e6958bf4d495cdd80995b5827e3a56ffa98325d3c2f1d274cbf724d659d0641  stratum-cc-multi-writer-guide.pdf
-ad52f7d4f9d8ef95bda5e213e6e56b0d98ec04d4f469df8f7ae533ff3441257f  stratum-cc-dr-guide.pdf
+8b5db15b8618f25004584a1416f3f7574805d381fb6bd16749e153bc546cc2ab  stratum-cc-dr-guide.pdf
 8b7bb257280a438ae3f9a889fe154a460713cdff8a3b307a665627ab2ab909c1  stratum-cc-dr-operations-guide.pdf
 22ff13bc8b76a81bc6006b1c25f3b7f81cca907637338013987a06bc1d475a59  stratum-cc-dr-hooks-guide.pdf
 ef85c6b6e0b9460e4d5c2c6880a2c399c5dc4939e6774e7fad9742b1db009422  stratum-cc-dr-witness-guide.pdf
