@@ -30,3 +30,16 @@ jobs:
           else
             gh release create "v$V" assets/* --title "Stratum CC $V" --notes-file RELEASE_NOTES.md --target "$GITHUB_SHA"
           fi
+      - name: Keep the PDFs on the newest release only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          V=$(cat VERSION)
+          # Older releases keep their notes; their PDF copies are removed (stratumcc.com always has the newest guides).
+          gh release list --limit 200 --json tagName --jq '.[].tagName' | while read -r t; do
+            [ "$t" = "v$V" ] && continue
+            gh release view "$t" --json assets --jq '.assets[].name' | grep '\.pdf$' | while read -r a; do
+              gh release delete-asset "$t" "$a" --yes
+            done || true
+          done

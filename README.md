@@ -92,7 +92,7 @@ Offline installation, signature checks, updates and installer options: [docs/ins
 | [Test Report](https://stratumcc.com/assets/docs/stratum-cc-test-report.pdf) (PDF) | Failover, crash and live migration tests on every engine, with every number. |
 | [Developer guides](https://github.com/stratumcc/developer-guides) | Connect applications in nine languages: verified TLS, Stratum HA, retries that never write twice |
 
-The PDFs are also attached to each [release](https://github.com/stratumcc/stratum-cc/releases) of this repository. Every guide, documentation page and release note is searchable at [stratumcc.com/resources](https://stratumcc.com/resources/).
+The PDFs are also attached to the [latest release](https://github.com/stratumcc/stratum-cc/releases/latest) of this repository. Every guide, documentation page and release note is searchable at [stratumcc.com/resources](https://stratumcc.com/resources/).
 
 ## Editions
 
