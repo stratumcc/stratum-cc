@@ -2,6 +2,7 @@
 
 One line per release. The full release notes are at [stratumcc.com/resources](https://stratumcc.com/resources/#releases).
 
+- **1.9.247** (2027-01-02): The controller comes back on a new server with the same IP address or a new one, and a safe command changes the address of a running controller.
 - **1.9.246** (2027-01-02): Clearer checks before a deployment and a tidier Settings page.
 - **1.9.245** (2027-01-02): A copy of the controller kept elsewhere, and safer package sources.
 - **1.9.244** (2027-01-02): Stronger protection for backups and risky actions.
@@ -31,4 +32,3 @@ One line per release. The full release notes are at [stratumcc.com/resources](ht
 - **1.9.220** (2026-12-28): Safer storage changes for backups and the query log.
 - **1.9.219** (2026-12-28): Security release: stronger checks on database connections, backups and sensitive settings.
 - **1.9.218** (2026-12-28): Licensing hardening and clearer licence rules.
-- **1.9.217** (2026-12-28): A small clarity fix in the HA endpoint dialog, released together with the new free self-hosted deployment guides.
